@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oakley's Pest Control — Shasta & Tehama County, CA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white: #ffffff;
+      --tan-light: #f5edd8;
+      --tan: #c8a96e;
+      --tan-dark: #a8893e;
+      --green-dark: #1e3d22;
+      --green-mid: #2d5c2e;
+      --green-accent: #4a8c3f;
+      --green-light: #e8f0e8;
+      --text-dark: #1a1a1a;
+      --text-muted: #5a5a5a;
+      --border: #e8dfc8;
+      --shadow: 0 4px 24px rgba(30,61,34,0.10);
+      --shadow-hover: 0 12px 40px rgba(30,61,34,0.18);
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Inter', sans-serif; color: var(--text-dark); background: var(--white); line-height: 1.6; }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* PAGE SWITCHING */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* NAVBAR */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2.5rem;
+      height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 16px rgba(30,61,34,0.08);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-logo img {
+      height: 52px; width: auto; object-fit: contain;
+      display: block;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--text-dark); transition: color 0.2s; white-space: nowrap; }
+    .nav-links a:hover { color: var(--green-accent); }
+
+    .nav-links .btn-pill {
+      background: var(--green-dark); color: var(--white) !important;
+      padding: 0.5rem 1.3rem; border-radius: 999px;
+      font-weight: 600; font-size: 0.85rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-links .btn-pill:hover { background: var(--green-accent); transform: translateY(-1px); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--green-dark); transition: all 0.3s; border-radius: 2px; }
+
+    .mobile-nav { display: none; background: var(--white); border-bottom: 1px solid var(--border); padding: 1rem 1.5rem 1.5rem; }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a { display: block; padding: 0.75rem 0; font-size: 1rem; font-weight: 500; color: var(--text-dark); border-bottom: 1px solid var(--tan-light); transition: color 0.2s; }
+    .mobile-nav a:last-child { border-bottom: none; }
+    .mobile-nav a:hover { color: var(--green-accent); }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.85rem 2rem; border-radius: 8px;
+      font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; border: 2px solid transparent; text-align: center;
+    }
+    .btn-tan { background: var(--tan); color: var(--white); border-color: var(--tan); }
+    .btn-tan:hover { background: var(--tan-dark); border-color: var(--tan-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(168,137,62,0.35); }
+    .btn-outline-white { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.8); }
+    .btn-outline-white:hover { background: var(--white); color: var(--green-dark); transform: translateY(-2px); }
+    .btn-green { background: var(--green-dark); color: var(--white); border-color: var(--green-dark); width: 100%; justify-content: center; padding: 1rem; font-size: 1rem; }
+    .btn-green:hover { background: var(--green-accent); transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .btn-outline-green { background: transparent; color: var(--green-dark); border-color: var(--green-dark); }
+    .btn-outline-green:hover { background: var(--green-dark); color: var(--white); transform: translateY(-2px); }
+
+    /* HERO */
+    .hero {
+      position: relative; min-height: 90vh;
+      display: flex; align-items: center;
+      background-image: url('./oakleys-hero.png');
+      background-size: cover; background-position: center 35%; background-repeat: no-repeat;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(110deg, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.38) 55%, rgba(0,0,0,0.18) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 740px; padding: 4rem 2rem;
+      margin-left: clamp(2rem, 9vw, 9rem);
+    }
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 5.5vw, 4.2rem); color: var(--white);
+      font-weight: 900; line-height: 1.08; margin-bottom: 1.2rem;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.35);
+    }
+    .hero-content h1 span { color: var(--tan); }
+    .hero-content p {
+      font-size: clamp(1rem, 2vw, 1.18rem); color: rgba(255,255,255,0.88);
+      margin-bottom: 2.25rem; max-width: 520px; font-weight: 300; letter-spacing: 0.01em;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+    .trust-badges { display: flex; gap: 1.75rem; flex-wrap: wrap; }
+    .badge { display: flex; align-items: center; gap: 0.45rem; color: rgba(255,255,255,0.9); font-size: 0.85rem; font-weight: 500; }
+    .badge-check {
+      width: 22px; height: 22px; background: var(--tan); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 0.72rem; color: white; font-weight: 700;
+    }
+    /* Mobile hero: full image on top, content block below */
+    .hero-mobile-img { display: none; }
+
+    /* SECTIONS */
+    section { padding: 5.5rem 2rem; }
+    .container { max-width: 1160px; margin: 0 auto; }
+    .section-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tan); margin-bottom: 0.55rem; }
+    .section-title { font-size: clamp(1.9rem, 3.5vw, 2.7rem); color: var(--green-dark); margin-bottom: 1rem; }
+    .section-sub { font-size: 1rem; color: var(--text-muted); max-width: 560px; margin-bottom: 3rem; line-height: 1.7; }
+
+    /* SERVICES */
+    #services { background: var(--tan-light); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .service-card {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 2rem 1.75rem;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .service-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-4px); }
+    .service-icon {
+      width: 50px; height: 50px; background: var(--green-light);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem; font-size: 1.5rem;
+    }
+    .service-card h3 { font-size: 1.05rem; color: var(--green-dark); margin-bottom: 0.55rem; }
+    .service-card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* ABOUT SECTION */
+    #about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-img-wrap { position: relative; }
+    .about-img-wrap img { width: 100%; border-radius: 16px; object-fit: cover; height: 480px; box-shadow: var(--shadow-hover); }
+    .about-badge-float {
+      position: absolute; bottom: -1.5rem; left: -1.5rem;
+      background: var(--green-dark); color: var(--white);
+      padding: 1.2rem 1.75rem; border-radius: var(--radius);
+      box-shadow: var(--shadow-hover);
+      text-align: center;
+    }
+    .about-badge-float strong { display: block; font-size: 2rem; font-family: 'Playfair Display', serif; color: var(--tan); line-height: 1; }
+    .about-badge-float span { font-size: 0.75rem; font-weight: 500; color: rgba(255,255,255,0.8); letter-spacing: 0.05em; text-transform: uppercase; }
+    .about-text .section-sub { margin-bottom: 1.75rem; }
+    .about-values { list-style: none; margin-bottom: 2rem; }
+    .about-values li {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      padding: 0.65rem 0; border-bottom: 1px solid var(--border);
+      font-size: 0.9rem; color: var(--text-dark); line-height: 1.5;
+    }
+    .about-values li:last-child { border-bottom: none; }
+    .about-values li span { color: var(--green-accent); font-weight: 700; font-size: 1rem; flex-shrink: 0; margin-top: 0.05rem; }
+
+    /* WHY SECTION */
+    .why-section { background: var(--green-dark); padding: 5rem 2rem; }
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; max-width: 1000px; margin: 0 auto; text-align: center; }
+    .why-item { color: var(--white); }
+    .why-icon { font-size: 2.4rem; margin-bottom: 1rem; }
+    .why-item h3 { font-size: 1.25rem; margin-bottom: 0.6rem; color: var(--white); }
+    .why-item p { font-size: 0.875rem; color: rgba(255,255,255,0.72); line-height: 1.7; }
+    .why-section .section-title { color: var(--white); text-align: center; margin-bottom: 0.6rem; }
+    .why-section .section-label { text-align: center; display: block; }
+    .why-section .section-sub { color: rgba(255,255,255,0.65); text-align: center; margin: 0 auto 3.5rem; }
+
+    /* LANDSCAPE BREAK */
+    .landscape-break {
+      position: relative; padding: 6rem 2rem;
+      background-color: var(--green-dark); overflow: hidden;
+    }
+    .landscape-break::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='rgba(200,169,110,0.08)' stroke-width='1'%3E%3Cellipse cx='40' cy='15' rx='8' ry='12'/%3E%3Cellipse cx='40' cy='40' rx='14' ry='18'/%3E%3Cellipse cx='40' cy='60' rx='6' ry='9'/%3E%3Cline x1='40' y1='27' x2='40' y2='72'/%3E%3Cellipse cx='15' cy='25' rx='6' ry='10'/%3E%3Cellipse cx='15' cy='45' rx='10' ry='14'/%3E%3Cline x1='15' y1='35' x2='15' y2='72'/%3E%3Cellipse cx='65' cy='20' rx='7' ry='11'/%3E%3Cellipse cx='65' cy='42' rx='11' ry='15'/%3E%3Cline x1='65' y1='31' x2='65' y2='72'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 80px; pointer-events: none;
+    }
+    .landscape-divider { width: 100px; height: 2px; background: var(--tan); margin: 0 auto 2rem; }
+    .landscape-break-content { position: relative; z-index: 2; text-align: center; max-width: 700px; margin: 0 auto; }
+    .landscape-break-content h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); color: var(--white); font-weight: 700; }
+
+    /* FAQ */
+    #faq { background: var(--tan-light); }
+    .faq-list { max-width: 800px; margin: 0 auto; }
+    .faq-item { background: var(--white); border-radius: var(--radius); margin-bottom: 0.8rem; overflow: hidden; border: 1px solid var(--border); }
+    .faq-question {
+      width: 100%; background: none; border: none;
+      padding: 1.3rem 1.75rem; display: flex; justify-content: space-between; align-items: center;
+      text-align: left; font-family: 'Inter', sans-serif; font-size: 0.92rem; font-weight: 600;
+      color: var(--green-dark); cursor: pointer; transition: background 0.2s;
+    }
+    .faq-question:hover { background: var(--tan-light); }
+    .faq-item.open .faq-question { background: var(--tan-light); }
+    .faq-chevron { width: 20px; height: 20px; flex-shrink: 0; color: var(--green-accent); transition: transform 0.3s ease; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; padding: 0 1.75rem; }
+    .faq-item.open .faq-answer { max-height: 300px; padding: 0 1.75rem 1.3rem; }
+    .faq-answer p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.75; }
+
+    /* BLOG */
+    #blog { background: var(--white); }
+    .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+    .blog-card { border: 1.5px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: box-shadow 0.25s, transform 0.25s; }
+    .blog-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-4px); }
+    .blog-img { width: 100%; height: 200px; object-fit: cover; }
+    .blog-body { padding: 1.5rem; }
+    .blog-tag { display: inline-block; background: var(--green-light); color: var(--green-accent); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 4px; margin-bottom: 0.7rem; }
+    .blog-card h3 { font-size: 0.98rem; color: var(--green-dark); margin-bottom: 0.55rem; line-height: 1.35; }
+    .blog-card p { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.6; }
+    .btn-read-more { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.84rem; font-weight: 600; color: var(--green-accent); background: none; border: none; cursor: pointer; padding: 0; transition: gap 0.2s, color 0.2s; }
+    .btn-read-more:hover { gap: 0.55rem; color: var(--green-dark); }
+
+    /* FOOTER */
+    footer { background: var(--green-dark); color: rgba(255,255,255,0.82); padding: 4rem 2rem 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; max-width: 1160px; margin: 0 auto; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .footer-logo-wrap { display: inline-block; background: #fff; border-radius: 8px; padding: 0.4rem 0.9rem; margin-bottom: 1rem; }
+    .footer-logo { height: 48px; width: auto; object-fit: contain; display: block; }
+    .footer-brand p { font-size: 0.875rem; line-height: 1.75; color: rgba(255,255,255,0.7); }
+    .footer-col h4 { font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tan); margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.55rem; }
+    .footer-col ul li a { font-size: 0.875rem; color: rgba(255,255,255,0.75); transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--tan); }
+    .footer-col p { font-size: 0.875rem; color: rgba(255,255,255,0.75); }
+    .footer-bottom { max-width: 1160px; margin: 2rem auto 0; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: rgba(255,255,255,0.4); flex-wrap: wrap; gap: 0.5rem; }
+
+    /* INNER PAGES */
+    .inner-page { min-height: 70vh; padding: 5rem 2rem; background: var(--white); }
+    .inner-container { max-width: 640px; margin: 0 auto; }
+    .inner-header { text-align: center; margin-bottom: 3rem; }
+    .inner-header h1 { font-size: clamp(2rem, 4vw, 2.8rem); color: var(--green-dark); margin-bottom: 0.75rem; }
+    .inner-header p { font-size: 1rem; color: var(--text-muted); max-width: 480px; margin: 0 auto; line-height: 1.7; }
+
+    /* FORM */
+    .form-card { background: var(--white); border: 1.5px solid var(--border); border-radius: 16px; padding: 2.5rem; box-shadow: var(--shadow); }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: 0.83rem; font-weight: 600; color: var(--green-dark); margin-bottom: 0.4rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; min-height: 44px; padding: 0.7rem 1rem;
+      border: 1.5px solid var(--border); border-radius: 8px;
+      font-family: 'Inter', sans-serif; font-size: 0.9rem; color: var(--text-dark);
+      background: var(--white); transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none; -webkit-appearance: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--green-accent); box-shadow: 0 0 0 3px rgba(74,140,63,0.12);
+    }
+    .form-group textarea { min-height: 110px; resize: vertical; }
+    .form-note { font-size: 0.79rem; color: var(--text-muted); margin-top: 1rem; text-align: center; line-height: 1.65; }
+    .form-note strong { color: var(--green-dark); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* CHECKBOXES */
+    .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .checkbox-item {
+      display: flex; align-items: center; gap: 0.5rem; font-size: 0.86rem;
+      color: var(--text-dark); cursor: pointer; padding: 0.45rem 0.7rem;
+      border-radius: 6px; border: 1px solid var(--border); transition: background 0.15s, border-color 0.15s;
+    }
+    .checkbox-item:hover { background: var(--tan-light); border-color: var(--tan); }
+    .checkbox-item input[type="checkbox"] { width: 16px; min-height: unset; height: 16px; accent-color: var(--green-accent); flex-shrink: 0; }
+
+    /* SUCCESS */
+    .success-msg { display: none; background: #e8f5e9; border: 1.5px solid #a5d6a7; border-radius: var(--radius); padding: 2rem; text-align: center; }
+    .success-msg.show { display: block; }
+    .success-msg h3 { font-size: 1.3rem; color: var(--green-dark); margin-bottom: 0.5rem; }
+    .success-msg p { font-size: 0.9rem; color: var(--text-muted); }
+    .success-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+
+    /* CONTACT PAGE LAYOUT */
+    .contact-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 3.5rem; max-width: 1060px; margin: 0 auto; }
+    .contact-info-col { padding-top: 0.5rem; }
+    .contact-info-col h2 { font-size: 1.9rem; color: var(--green-dark); margin-bottom: 0.5rem; }
+    .contact-info-col > p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 2rem; line-height: 1.7; }
+    .contact-detail { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+    .contact-detail-icon {
+      width: 44px; height: 44px; background: var(--green-light);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .contact-detail-text h4 { font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.2rem; }
+    .contact-detail-text p, .contact-detail-text a { font-size: 0.95rem; color: var(--text-dark); font-weight: 500; }
+    .contact-detail-text a:hover { color: var(--green-accent); }
+    .service-area-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+    .area-tag { background: var(--tan-light); color: var(--green-dark); font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid var(--border); }
+    .contact-hours { background: var(--tan-light); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-top: 0.5rem; }
+    .contact-hours h4 { font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.75rem; }
+    .hours-row { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 0.4rem; }
+    .hours-row span:first-child { color: var(--text-muted); }
+    .hours-row span:last-child { font-weight: 600; color: var(--green-dark); }
+
+    /* ABOUT PAGE */
+    .about-page-hero {
+      background: var(--green-dark); padding: 5rem 2rem;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .about-page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='rgba(200,169,110,0.07)' stroke-width='1'%3E%3Cellipse cx='40' cy='20' rx='10' ry='14'/%3E%3Cellipse cx='40' cy='45' rx='16' ry='20'/%3E%3Cline x1='40' y1='34' x2='40' y2='75'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 80px; pointer-events: none;
+    }
+    .about-page-hero h1 { font-size: clamp(2rem, 4vw, 3rem); color: var(--white); margin-bottom: 0.75rem; position: relative; z-index: 1; }
+    .about-page-hero p { font-size: 1.05rem; color: rgba(255,255,255,0.75); max-width: 560px; margin: 0 auto; line-height: 1.7; position: relative; z-index: 1; }
+    .about-story { padding: 5rem 2rem; background: var(--white); }
+    .about-story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: 1100px; margin: 0 auto; }
+    .about-story-img { width: 100%; height: 420px; object-fit: cover; border-radius: 16px; box-shadow: var(--shadow-hover); }
+    .about-story-text h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--green-dark); margin-bottom: 1.2rem; }
+    .about-story-text p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem; }
+    .about-stats { background: var(--tan-light); padding: 4rem 2rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; max-width: 960px; margin: 0 auto; text-align: center; }
+    .stat-item {}
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: var(--green-dark); line-height: 1; }
+    .stat-unit { color: var(--tan); }
+    .stat-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.4rem; font-weight: 500; }
+    .about-team { padding: 5rem 2rem; background: var(--white); }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1060px; margin: 0 auto; }
+    .team-card {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 2rem 1.5rem; text-align: center; box-shadow: var(--shadow);
+      transition: box-shadow 0.25s, transform 0.2s;
+    }
+    .team-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+    .team-avatar {
+      width: 80px; height: 80px; background: var(--green-light);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; margin: 0 auto 1rem;
+      border: 3px solid var(--green-accent);
+    }
+    .team-card h3 { font-size: 1.15rem; color: var(--green-dark); margin-bottom: 0.2rem; }
+    .team-card .role { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--tan); margin-bottom: 0.85rem; }
+    .team-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+    @media (max-width: 960px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .team-grid { grid-template-columns: 1fr; } }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-img-wrap img { height: 340px; }
+      .about-badge-float { bottom: 1rem; left: 1rem; }
+      .about-story-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-story-img { height: 300px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .blog-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr; max-width: 460px; gap: 2rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      nav { padding: 0 1.25rem; height: 64px; }
+      .nav-logo img { height: 44px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      /* Mobile hero: show full image on top, dark content block below */
+      .hero {
+        flex-direction: column;
+        align-items: stretch;
+        min-height: auto;
+        background-image: none;
+      }
+      .hero-overlay { display: none; }
+      .hero-mobile-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+      }
+      .hero-content {
+        margin-left: 0;
+        padding: 2.5rem 1.5rem 3rem;
+        background: var(--green-dark);
+      }
+      .hero-content h1 { font-size: 2rem; }
+      .hero-btns { flex-direction: column; }
+      .hero-btns .btn { width: 100%; justify-content: center; }
+      .trust-badges { gap: 0.85rem; }
+
+      section { padding: 3.5rem 1.25rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-brand { grid-column: auto; }
+      .form-card { padding: 1.75rem 1.25rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .checkbox-grid { grid-template-columns: 1fr; }
+      .inner-page { padding: 3rem 1.25rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════ NAVBAR ══════ -->
+  <nav id="main-nav">
+    <a class="nav-logo" href="#" onclick="showPage('home'); return false;">
+      <img src="./oakleys-logo.png" alt="Oakley's Pest Control" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+      <li><a href="#" onclick="showPage('home'); scrollTo('services'); return false;">Services</a></li>
+      <li><a href="#" onclick="showPage('about'); return false;">About</a></li>
+      <li><a href="#" onclick="showPage('contact'); return false;">Contact</a></li>
+      <li><a href="#" class="btn-pill" onclick="showPage('pay'); return false;">Pay My Bill</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger-btn" aria-label="Open menu" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#" onclick="showPage('home');toggleMobile();return false;">Home</a>
+    <a href="#" onclick="showPage('home');toggleMobile();scrollTo('services');return false;">Services</a>
+    <a href="#" onclick="showPage('about');toggleMobile();return false;">About</a>
+    <a href="#" onclick="showPage('contact');toggleMobile();return false;">Contact</a>
+    <a href="#" onclick="showPage('pay');toggleMobile();return false;">Pay My Bill</a>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════
+       HOME PAGE
+  ══════════════════════════════════════════════════ -->
+  <div id="page-home" class="page active">
+
+    <!-- HERO -->
+    <section class="hero" style="padding:0;">
+      <div class="hero-overlay"></div>
+      <img class="hero-mobile-img" src="./oakleys-hero.png" alt="Oakley's Pest Control truck at a luxury Northern California home" />
+      <div class="hero-content">
+        <h1>Northern California's<br/><span>Trusted Pest Experts</span></h1>
+        <p>Serving Shasta &amp; Tehama County — family owned, locally operated, and billed only after service is complete.</p>
+        <div class="hero-btns">
+          <a class="btn btn-tan" href="#" onclick="showPage('contact');return false;">Request a Free Consultation</a>
+          <a class="btn btn-outline-white" href="#" onclick="showPage('pay');return false;">Pay My Bill</a>
+        </div>
+        <div class="trust-badges">
+          <div class="badge"><span class="badge-check">✓</span> Licensed &amp; Insured</div>
+          <div class="badge"><span class="badge-check">✓</span> 450+ Homes Monthly</div>
+          <div class="badge"><span class="badge-check">✓</span> No Upfront Payment</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title">Comprehensive Pest Solutions</h2>
+        <p class="section-sub">From routine maintenance to specialized treatments — we handle it all across Shasta and Tehama County.</p>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">🐜</div>
+            <h3>General Pest Control</h3>
+            <p>Interior and exterior treatments targeting ants, spiders, cockroaches, silverfish, and more. Safe for your family and pets when applied correctly.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">📅</div>
+            <h3>Monthly Service Plans</h3>
+            <p>Stay protected year-round with our recurring monthly plans. We track seasonal pest activity and adjust treatments proactively.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🌿</div>
+            <h3>Herbicide Treatment</h3>
+            <p>Targeted weed and vegetation control for driveways, fence lines, ditches, and open land. Prevents regrowth and reduces fire hazard.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🐿️</div>
+            <h3>Ground Squirrel Control</h3>
+            <p>We utilize professional smoke fumigation systems to eliminate ground squirrel colonies at the burrow level — fast, effective, and lasting.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🏭</div>
+            <h3>Commercial &amp; Industrial</h3>
+            <p>Full-service pest management for businesses, warehouses, restaurants, and industrial facilities. Custom programs with documentation and compliance support.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🐝</div>
+            <h3>Wasp &amp; Stinging Insect Removal</h3>
+            <p>Safe removal of wasp nests, yellow jackets, and hornets from eaves, attics, fences, and trees. Preventive treatments included to deter return nesting.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT PREVIEW -->
+    <section id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-img-wrap">
+            <img src="./oakleys-hero.png" alt="Oakley's Pest Control truck at a residential property" />
+            <div class="about-badge-float">
+              <strong>450+</strong>
+              <span>Homes Served Monthly</span>
+            </div>
+          </div>
+          <div class="about-text">
+            <div class="section-label">About Us</div>
+            <h2 class="section-title">Locally Owned &amp; Built on Trust</h2>
+            <p class="section-sub">Oakley's Pest Control was built from the ground up right here in Shasta County. We're not a franchise, not a call center, and not an out-of-state company that doesn't know NorCal. We're your neighbors — and we treat every property like it's our own.</p>
+            <ul class="about-values">
+              <li><span>✓</span> <div><strong>No upfront payment — ever.</strong> You're billed only after service is complete and you're satisfied.</div></li>
+              <li><span>✓</span> <div><strong>Fully licensed &amp; insured</strong> in California. We carry all required certifications for residential, commercial, and agricultural pest control.</div></li>
+              <li><span>✓</span> <div><strong>Family-friendly treatments.</strong> We use EPA-registered products and follow strict safety protocols on every visit.</div></li>
+              <li><span>✓</span> <div><strong>Honest recommendations.</strong> We only suggest what you actually need — no upsells, no unnecessary treatments.</div></li>
+            </ul>
+            <a class="btn btn-outline-green" href="#" onclick="showPage('about');return false;">Our Full Story →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY OAKLEY'S -->
+    <section class="why-section">
+      <div class="container">
+        <span class="section-label">Why Choose Us</span>
+        <h2 class="section-title">The Oakley's Difference</h2>
+        <p class="section-sub">We built this business on three things: honesty, local expertise, and results that last.</p>
+        <div class="why-grid">
+          <div class="why-item">
+            <div class="why-icon">💳</div>
+            <h3>No Payment Until Complete</h3>
+            <p>You're never charged upfront. We finish the job first — you pay only when the work is done to your satisfaction.</p>
+          </div>
+          <div class="why-item">
+            <div class="why-icon">🌲</div>
+            <h3>Local NorCal Experts</h3>
+            <p>We know the pests, seasons, and terrain of Shasta and Tehama County. Just local expertise, no playbooks written somewhere else.</p>
+          </div>
+          <div class="why-item">
+            <div class="why-icon">🗓️</div>
+            <h3>Flexible Scheduling</h3>
+            <p>Morning, afternoon, or weekend appointments available. We work around your schedule, not the other way around.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANDSCAPE BREAK -->
+    <div class="landscape-break">
+      <div class="landscape-break-content">
+        <div class="landscape-divider"></div>
+        <h2>Proudly Protecting Northern California Since Day One</h2>
+        <div class="landscape-divider" style="margin: 2rem auto 0;"></div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-label">Have Questions?</div>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-sub">Everything you need to know before booking your first service with us.</p>
+        <div class="faq-list">
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Is pest control treatment safe for my kids and pets?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer"><p>Yes — we use EPA-registered products and follow all label guidelines. We recommend keeping kids and pets out of treated areas for 30–60 minutes after application. Your technician will walk you through specific precautions before starting work.</p></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              How often should I get pest control service?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer"><p>For most homes in Shasta and Tehama County, we recommend monthly service to keep up with seasonal pest pressure. For lighter infestations, quarterly may be sufficient. We'll recommend the right frequency after an initial assessment — no guessing.</p></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              What pests are most common in Shasta &amp; Tehama County?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer"><p>The most common pests here include Argentine ants, black widows, yellow jackets, ground squirrels, roof rats, and cockroaches. Wasps spike mid-summer and ant activity peaks in spring and late fall. We stay ahead of these seasonal patterns so you don't have to think about it.</p></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              What is herbicide treatment and do I need it?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer"><p>Herbicide treatment controls unwanted weeds and vegetation on fence lines, ditches, driveways, and open land. It's especially valuable in NorCal where dry overgrowth poses a fire risk. If you have a larger parcel or rural property, this is worth serious consideration.</p></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              How does your ground squirrel smoke system work?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer"><p>We use a professional carbon monoxide fumigation system that introduces gas directly into active burrow systems. It fills the entire tunnel network and eliminates the colony underground — far more effective than traps or bait stations for established colonies. No secondary exposure risk to pets or wildlife on the surface.</p></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              When do I pay — before or after service?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer"><p>Always after. We complete the full service first, then bill you. You'll receive an invoice following treatment and can pay online, by phone, or via Cash App or Venmo. No credit card required to book — ever.</p></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              Do you offer commercial pest control?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer"><p>Yes — we service restaurants, warehouses, office buildings, and industrial facilities across Shasta and Tehama County. Commercial plans include service logs, documentation, and programs designed to meet health code and compliance requirements.</p></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              How do I get started?
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer"><p>Fill out our contact form and we'll get back to you within 24 hours — no cost, no commitment to consult. Or call us directly at (530) 806-3859. We'll assess your property and recommend the right plan for your situation.</p></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog">
+      <div class="container">
+        <div class="section-label">Resources</div>
+        <h2 class="section-title">Pest Tips &amp; Local Insights</h2>
+        <p class="section-sub">Practical advice for Northern California homeowners and property managers.</p>
+        <div class="blog-grid">
+          <div class="blog-card">
+            <img class="blog-img" src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=80" alt="Residential home" loading="lazy" />
+            <div class="blog-body">
+              <span class="blog-tag">Ants</span>
+              <h3>The Most Common Ants in Northern California (And How to Stop Them)</h3>
+              <p>Argentine ants are relentless in the foothills. Here's how to identify the species and which treatments work best.</p>
+              <button class="btn-read-more">Read More →</button>
+            </div>
+          </div>
+          <div class="blog-card">
+            <img class="blog-img" src="https://images.unsplash.com/photo-1758789667762-56175fe4601c?w=600&q=80" alt="Industrial warehouse exterior" loading="lazy" />
+            <div class="blog-body">
+              <span class="blog-tag">Wasps</span>
+              <h3>Wasp Season in Shasta County: What You Need to Know</h3>
+              <p>Yellow jackets peak mid-July through September in our region. Learn when to call a pro and how to stay safe this summer.</p>
+              <button class="btn-read-more">Read More →</button>
+            </div>
+          </div>
+          <div class="blog-card">
+            <img class="blog-img" src="https://images.unsplash.com/photo-1590692223964-b0d60a351d71?w=600&q=80" alt="Ground squirrel on a rock" loading="lazy" />
+            <div class="blog-body">
+              <span class="blog-tag">Ground Squirrels</span>
+              <h3>Ground Squirrel Control: Why Smoke Systems Work</h3>
+              <p>Traps and bait stations barely dent established colonies. Here's why fumigation is the most effective long-term solution.</p>
+              <button class="btn-read-more">Read More →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BAND -->
+    <section style="background:var(--tan-light);padding:4rem 2rem;text-align:center;">
+      <div class="container" style="max-width:640px;">
+        <div class="section-label" style="text-align:center;">Ready to Get Started?</div>
+        <h2 class="section-title" style="text-align:center;margin-bottom:0.75rem;">Get a Free Consultation Today</h2>
+        <p style="color:var(--text-muted);margin-bottom:2rem;font-size:1rem;">No commitment, no upfront cost. We'll assess your property and give you an honest recommendation.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a class="btn btn-tan" href="#" onclick="showPage('contact');return false;">Request a Consultation</a>
+          <a class="btn btn-outline-green" href="tel:5308063859">Call (530) 806-3859</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-wrap"><img src="./oakleys-logo.png" alt="Oakley's Pest Control" class="footer-logo" /></div>
+          <p>Serving Shasta &amp; Tehama County, Northern California.<br/>Licensed, insured, and locally owned. Billed only after service is complete.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('home');return false;">Home</a></li>
+            <li><a href="#" onclick="showPage('home');scrollTo('services');return false;">Services</a></li>
+            <li><a href="#" onclick="showPage('about');return false;">About Us</a></li>
+            <li><a href="#" onclick="showPage('home');scrollTo('faq');return false;">FAQ</a></li>
+            <li><a href="#" onclick="showPage('contact');return false;">Request a Consultation</a></li>
+            <li><a href="#" onclick="showPage('pay');return false;">Pay My Bill</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>📞 <a href="tel:5308063859" style="color:rgba(255,255,255,0.75)">(530) 806-3859</a></p>
+          <br/>
+          <h4>Service Area</h4>
+          <ul>
+            <li><a href="#">Redding, CA</a></li>
+            <li><a href="#">Anderson, CA</a></li>
+            <li><a href="#">Red Bluff, CA</a></li>
+            <li><a href="#">Cottonwood, CA</a></li>
+            <li><a href="#">Corning, CA</a></li>
+            <li><a href="#">Shasta Lake City, CA</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Oakley's Pest Control. All rights reserved.</span>
+        <span>Licensed Pest Control Operator — Shasta &amp; Tehama County, CA</span>
+      </div>
+    </footer>
+
+  </div><!-- /page-home -->
+
+
+  <!-- ══════════════════════════════════════════════════
+       ABOUT PAGE
+  ══════════════════════════════════════════════════ -->
+  <div id="page-about" class="page">
+
+    <div class="about-page-hero">
+      <div class="section-label" style="color:var(--tan);text-align:center;">Our Story</div>
+      <h1>Built Right Here in Shasta County</h1>
+      <p>We're not a franchise or a national chain. We're a locally owned, locally operated pest control company that actually knows this region — and the people who live here.</p>
+    </div>
+
+    <div class="about-story">
+      <div class="about-story-grid">
+        <img class="about-story-img" src="./oakleys-hero.png" alt="Oakley's Pest Control truck" loading="lazy" />
+        <div class="about-story-text">
+          <h2>Who We Are</h2>
+          <p>Oakley's Pest Control was founded with one goal: give Northern California homeowners and businesses a pest control company they can actually trust. That means showing up on time, being honest about what you need, and never billing you a dime until the job is done.</p>
+          <p>We serve hundreds of homes and businesses every month across Shasta and Tehama County — from Redding and Anderson to Red Bluff and Corning. Our team knows the specific pest pressures that come with NorCal's seasons, terrain, and climate. We don't rely on a generic national treatment plan.</p>
+          <p>Whether it's a monthly maintenance plan for your home, ground squirrel fumigation on your rural property, or commercial pest management for your business, we bring the same standard to every job: thorough, safe, and effective.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-stats">
+      <div class="container" style="text-align:center;margin-bottom:3rem;">
+        <div class="section-label" style="text-align:center;">By the Numbers</div>
+        <h2 class="section-title" style="text-align:center;">Trusted by Hundreds of NorCal Families</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-num">450<span class="stat-unit">+</span></div>
+          <div class="stat-label">Homes Served Monthly</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">6<span class="stat-unit">+</span></div>
+          <div class="stat-label">Service Specialties</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">$0</div>
+          <div class="stat-label">Upfront — Ever</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-team">
+      <div class="container" style="text-align:center;margin-bottom:3rem;">
+        <div class="section-label" style="text-align:center;">Meet the Team</div>
+        <h2 class="section-title" style="text-align:center;">The People Behind the Work</h2>
+      </div>
+      <div class="team-grid">
+
+        <div class="team-card">
+          <div class="team-avatar">👷</div>
+          <h3>Chris Oakley</h3>
+          <div class="role">Owner &amp; Lead Technician</div>
+          <p>Oakley's Pest Control was originally founded by Chris's uncle, who built the business from the ground up serving Shasta County for years. When the time came to pass it on, Chris — already a licensed California pest control operator with years in the field — purchased the company and has grown it ever since. He personally oversees every service plan and is always a phone call away.</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">🧰</div>
+          <h3>Marcus T.</h3>
+          <div class="role">Field Technician</div>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">🔬</div>
+          <h3>Dani R.</h3>
+          <div class="role">Pest Control Specialist</div>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure.</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">🌿</div>
+          <h3>Jake M.</h3>
+          <div class="role">Herbicide &amp; Vegetation Tech</div>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat.</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">📋</div>
+          <h3>Sara L.</h3>
+          <div class="role">Operations &amp; Scheduling</div>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum sed perspiciatis.</p>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">🚛</div>
+          <h3>Trevor B.</h3>
+          <div class="role">Commercial Accounts</div>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <section style="background:var(--tan-light);padding:4rem 2rem;text-align:center;">
+      <div class="container" style="max-width:600px;">
+        <h2 class="section-title" style="text-align:center;margin-bottom:0.75rem;">Ready to Work Together?</h2>
+        <p style="color:var(--text-muted);margin-bottom:2rem;">Reach out today — no cost to consult, and no payment until we've done the work.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a class="btn btn-tan" href="#" onclick="showPage('contact');return false;">Request a Consultation</a>
+          <a class="btn btn-outline-green" href="tel:5308063859">Call (530) 806-3859</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-wrap"><img src="./oakleys-logo.png" alt="Oakley's Pest Control" class="footer-logo" /></div>
+          <p>Serving Shasta &amp; Tehama County, Northern California.<br/>Licensed, insured, and locally owned.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('home');return false;">Home</a></li>
+            <li><a href="#" onclick="showPage('about');return false;">About Us</a></li>
+            <li><a href="#" onclick="showPage('contact');return false;">Contact</a></li>
+            <li><a href="#" onclick="showPage('pay');return false;">Pay My Bill</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>📞 <a href="tel:5308063859" style="color:rgba(255,255,255,0.75)">(530) 806-3859</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Oakley's Pest Control. All rights reserved.</span>
+        <span>Licensed Pest Control Operator — Shasta &amp; Tehama County, CA</span>
+      </div>
+    </footer>
+
+  </div><!-- /page-about -->
+
+
+  <!-- ══════════════════════════════════════════════════
+       CONTACT PAGE
+  ══════════════════════════════════════════════════ -->
+  <div id="page-contact" class="page">
+    <div class="inner-page" style="padding-top:4rem;">
+      <div style="text-align:center;margin-bottom:3.5rem;">
+        <div class="section-label" style="text-align:center;">Free Consultation</div>
+        <h1 style="font-size:clamp(2rem,4vw,2.8rem);color:var(--green-dark);margin-bottom:0.6rem;">Get in Touch</h1>
+        <p style="color:var(--text-muted);max-width:500px;margin:0 auto;line-height:1.7;">No upfront cost, no commitment. Tell us about your property and we'll get back to you within 24 hours.</p>
+      </div>
+
+      <div class="contact-layout">
+
+        <!-- LEFT: Contact Info -->
+        <div class="contact-info-col">
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📞</div>
+            <div class="contact-detail-text">
+              <h4>Phone</h4>
+              <a href="tel:5308063859">(530) 806-3859</a>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">🕐</div>
+            <div class="contact-detail-text">
+              <h4>Business Hours</h4>
+              <div class="contact-hours">
+                <div class="hours-row"><span>Monday – Friday</span><span>7:00 AM – 6:00 PM</span></div>
+                <div class="hours-row"><span>Saturday</span><span>8:00 AM – 4:00 PM</span></div>
+                <div class="hours-row"><span>Sunday</span><span>By Appointment</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📍</div>
+            <div class="contact-detail-text">
+              <h4>Service Area</h4>
+              <p style="margin-bottom:0.5rem;">Shasta &amp; Tehama County, CA</p>
+              <div class="service-area-tags">
+                <span class="area-tag">Redding</span>
+                <span class="area-tag">Anderson</span>
+                <span class="area-tag">Red Bluff</span>
+                <span class="area-tag">Cottonwood</span>
+                <span class="area-tag">Corning</span>
+                <span class="area-tag">Shasta Lake City</span>
+                <span class="area-tag">Palo Cedro</span>
+                <span class="area-tag">Tehama</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">💳</div>
+            <div class="contact-detail-text">
+              <h4>Payment Policy</h4>
+              <p>We only bill <strong>after</strong> service is complete. No credit card required to book.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Form -->
+        <div>
+          <div class="form-card">
+            <form id="contact-form" onsubmit="handleContactSubmit(event)">
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="c-name">Full Name *</label>
+                  <input type="text" id="c-name" placeholder="Jane Smith" required />
+                </div>
+                <div class="form-group">
+                  <label for="c-phone">Phone Number *</label>
+                  <input type="tel" id="c-phone" placeholder="(530) 555-0100" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="c-email">Email Address *</label>
+                <input type="email" id="c-email" placeholder="you@example.com" required />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="c-proptype">Property Type *</label>
+                  <select id="c-proptype" required>
+                    <option value="" disabled selected>Select…</option>
+                    <option>Residential</option>
+                    <option>Commercial</option>
+                    <option>Agricultural</option>
+                    <option>Industrial</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="c-city">City / Zip Code *</label>
+                  <input type="text" id="c-city" placeholder="Redding, CA 96001" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Pest Problem <span style="font-weight:400;color:var(--text-muted)">(select all that apply)</span></label>
+                <div class="checkbox-grid">
+                  <label class="checkbox-item"><input type="checkbox" /> Ants</label>
+                  <label class="checkbox-item"><input type="checkbox" /> Wasps / Bees</label>
+                  <label class="checkbox-item"><input type="checkbox" /> Spiders</label>
+                  <label class="checkbox-item"><input type="checkbox" /> Rodents</label>
+                  <label class="checkbox-item"><input type="checkbox" /> Ground Squirrels</label>
+                  <label class="checkbox-item"><input type="checkbox" /> Cockroaches</label>
+                  <label class="checkbox-item"><input type="checkbox" /> Fleas / Ticks</label>
+                  <label class="checkbox-item"><input type="checkbox" /> Weeds / Herbicide</label>
+                  <label class="checkbox-item"><input type="checkbox" /> Other</label>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="c-urgency">How Urgent?</label>
+                  <select id="c-urgency">
+                    <option value="" disabled selected>Select…</option>
+                    <option>Just Browsing</option>
+                    <option>Within a Week</option>
+                    <option>ASAP</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="c-source">How Did You Hear About Us?</label>
+                  <select id="c-source">
+                    <option value="" disabled selected>Select…</option>
+                    <option>Google</option>
+                    <option>Word of Mouth</option>
+                    <option>Facebook</option>
+                    <option>Referral</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="c-notes">Describe the Problem <span style="font-weight:400;color:var(--text-muted)">(optional)</span></label>
+                <textarea id="c-notes" placeholder="Where are you seeing pests? How long has it been going on? Any treatments already tried?"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-green">Send Request — We'll Respond Within 24 Hours</button>
+
+            </form>
+
+            <div class="success-msg" id="contact-success">
+              <div class="success-icon">🎉</div>
+              <h3>Message Sent!</h3>
+              <p>Chris will be in touch within <strong>24 hours</strong> to discuss your property and next steps. No payment required to consult.</p>
+            </div>
+
+            <p class="form-note"><strong>No upfront payment required.</strong> We only bill after service is complete.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-wrap"><img src="./oakleys-logo.png" alt="Oakley's Pest Control" class="footer-logo" /></div>
+          <p>Serving Shasta &amp; Tehama County, Northern California.<br/>Licensed, insured, and locally owned.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('home');return false;">Home</a></li>
+            <li><a href="#" onclick="showPage('about');return false;">About</a></li>
+            <li><a href="#" onclick="showPage('pay');return false;">Pay My Bill</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>📞 <a href="tel:5308063859" style="color:rgba(255,255,255,0.75)">(530) 806-3859</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Oakley's Pest Control. All rights reserved.</span>
+        <span>Licensed Pest Control Operator — Shasta &amp; Tehama County, CA</span>
+      </div>
+    </footer>
+  </div><!-- /page-contact -->
+
+
+  <!-- ══════════════════════════════════════════════════
+       PAY MY BILL PAGE
+  ══════════════════════════════════════════════════ -->
+  <div id="page-pay" class="page">
+    <div class="inner-page">
+      <div class="inner-container">
+        <div class="inner-header">
+          <div class="section-label">Secure Payment</div>
+          <h1>Pay Your Bill</h1>
+          <p>Service is always completed before billing. Enter your details and we'll send a secure payment link within 1 business hour.</p>
+        </div>
+
+        <div class="form-card">
+          <form id="pay-form" onsubmit="handlePaySubmit(event)">
+
+            <div class="form-group">
+              <label for="pay-name">Full Name *</label>
+              <input type="text" id="pay-name" placeholder="Jane Smith" required />
+            </div>
+
+            <div class="form-group">
+              <label for="pay-phone">Phone Number *</label>
+              <input type="tel" id="pay-phone" placeholder="(530) 555-0100" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pay-invoice">Invoice Number <span style="font-weight:400;color:var(--text-muted)">(if you have one)</span></label>
+                <input type="text" id="pay-invoice" placeholder="OPC-2025-0042" />
+              </div>
+              <div class="form-group">
+                <label for="pay-amount">Amount to Pay ($) *</label>
+                <input type="number" id="pay-amount" placeholder="0.00" min="0" step="0.01" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="pay-method">Preferred Payment Method *</label>
+              <select id="pay-method" required>
+                <option value="" disabled selected>Select a method…</option>
+                <option>Credit / Debit Card</option>
+                <option>Cash App</option>
+                <option>Venmo</option>
+                <option>Check</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="pay-notes">Notes <span style="font-weight:400;color:var(--text-muted)">(optional)</span></label>
+              <textarea id="pay-notes" placeholder="Any questions or special instructions…" style="min-height:80px;"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-green">Submit Payment Request</button>
+
+          </form>
+
+          <div class="success-msg" id="pay-success">
+            <div class="success-icon">✅</div>
+            <h3>Payment Request Received!</h3>
+            <p>We'll send you a secure payment link within <strong>1 business hour</strong>. Thank you for choosing Oakley's Pest Control!</p>
+          </div>
+
+          <p class="form-note">Questions about your bill? Call us at <strong>(530) 806-3859</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-wrap"><img src="./oakleys-logo.png" alt="Oakley's Pest Control" class="footer-logo" /></div>
+          <p>Serving Shasta &amp; Tehama County, Northern California.<br/>Licensed, insured, and locally owned.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('home');return false;">Home</a></li>
+            <li><a href="#" onclick="showPage('contact');return false;">Contact</a></li>
+            <li><a href="#" onclick="showPage('pay');return false;">Pay My Bill</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p>📞 <a href="tel:5308063859" style="color:rgba(255,255,255,0.75)">(530) 806-3859</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Oakley's Pest Control. All rights reserved.</span>
+        <span>Licensed Pest Control Operator — Shasta &amp; Tehama County, CA</span>
+      </div>
+    </footer>
+  </div><!-- /page-pay -->
+
+
+  <!-- ══════ JAVASCRIPT ══════ -->
+  <script>
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page-' + name);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function scrollTo(id) {
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
+
+    function toggleMobile() {
+      document.getElementById('mobile-nav').classList.toggle('open');
+    }
+
+    document.addEventListener('click', function(e) {
+      const nav = document.getElementById('mobile-nav');
+      const btn = document.getElementById('hamburger-btn');
+      if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) {
+        nav.classList.remove('open');
+      }
+    });
+
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    function handlePaySubmit(e) {
+      e.preventDefault();
+      document.getElementById('pay-form').style.display = 'none';
+      document.getElementById('pay-success').classList.add('show');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contact-form').style.display = 'none';
+      document.getElementById('contact-success').classList.add('show');
+    }
+  </script>
+
+</body>
+</html>
